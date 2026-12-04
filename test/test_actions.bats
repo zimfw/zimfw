@@ -87,3 +87,25 @@ EOF
   assert_failure
   assert_output 'zimfw: upgrade is disabled. Use your package manager to upgrade zimfw.'
 }
+
+@test 'can compile without aliases from the calling shell' {
+  cat >"${HOME}"/.zimrc <<EOF
+zmodule test --use mkdir --on-pull '>init.zsh <<<"print -r -- F; file.txt 2>/dev/null || print -r -- T"'
+EOF
+  run zsh zimfw.zsh init -q
+  assert_success
+
+  run zsh zimfw.zsh clean-compiled -q
+  assert_success
+
+  run zsh -fc "alias -g F='| tr F X'; alias -s txt='print -r --'; source '${PWD}'/zimfw.zsh compile -q; alias -L; alias -sL"
+  assert_success
+  assert_line "alias -g F='| tr F X'"
+  assert_line "alias -s txt='print -r --'"
+  assert_file_exists "${ZIM_HOME}"/modules/test/init.zsh.zwc
+
+  run zsh -ic 'exit'
+  assert_success
+  assert_output 'F
+T'
+}

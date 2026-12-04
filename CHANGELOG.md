@@ -7,7 +7,10 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
-_No unreleased changes._
+### Fixed
+- `compile` action expanding aliases from the shell that runs `zimfw`, such as
+  global aliases, into the compiled files. Run `zimfw clean-compiled` once to
+  recompile files that were affected.
 
 ## [1.21.1] - 2026-11-17
 
