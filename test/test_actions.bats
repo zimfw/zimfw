@@ -90,7 +90,7 @@ EOF
 
 @test 'can compile without aliases from the calling shell' {
   cat >"${HOME}"/.zimrc <<EOF
-zmodule test --use mkdir --on-pull '>init.zsh <<<"print -r -- F; file.txt 2>/dev/null || print -r -- T"'
+zmodule test --use mkdir --on-pull '>init.zsh <<<"echo foo; print BAR; file.txt 2>/dev/null || print baz"'
 EOF
   run zsh zimfw.zsh init -q
   assert_success
@@ -98,14 +98,14 @@ EOF
   run zsh zimfw.zsh clean-compiled -q
   assert_success
 
-  run zsh -fc "alias -g F='| tr F X'; alias -s txt='print -r --'; source '${PWD}'/zimfw.zsh compile -q; alias -L; alias -sL"
+  local -r aliases="alias echo='print X'; alias -g BAR=X; alias -s txt='print X'"
+  run zsh -fc "${aliases}; source '${PWD}'/zimfw.zsh compile -q"
   assert_success
-  assert_line "alias -g F='| tr F X'"
-  assert_line "alias -s txt='print -r --'"
   assert_file_exists "${ZIM_HOME}"/modules/test/init.zsh.zwc
 
-  run zsh -ic 'exit'
+  run zsh -fc "${aliases}; source '${ZIM_HOME}'/init.zsh"
   assert_success
-  assert_output 'F
-T'
+  assert_output 'foo
+BAR
+baz'
 }
