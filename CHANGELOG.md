@@ -8,9 +8,9 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 ## [Unreleased]
 
 ### Fixed
-- `compile` action expanding aliases from the shell that runs `zimfw`, such as
-  global aliases, into the compiled files. Run `zimfw clean-compiled` once to
-  recompile files that were affected.
+- `compile` action expanding aliases from the shell that runs `zimfw` into the
+  compiled files. This was a regression introduced in version 1.19.0. Run
+  `zimfw clean-compiled` and then `zimfw compile` to recompile all files.
 
 ## [1.21.1] - 2026-11-17
 

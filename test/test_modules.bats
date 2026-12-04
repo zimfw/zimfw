@@ -264,7 +264,7 @@ external'
 
   run zsh "${PWD}"/zimfw.zsh clean-compiled
   assert_success
-  assert_line --index 14 'Done with clean-compiled. Restart your terminal or run zimfw compile to re-compile.'
+  assert_line --index 14 'Done with clean-compiled. Run zimfw compile to re-compile.'
   assert_equal "${#lines[@]}" 15
 
   run zsh "${PWD}"/zimfw.zsh compile

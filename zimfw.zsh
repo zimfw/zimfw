@@ -545,7 +545,7 @@ _zimfw_clean_compiled() {
   local zopt
   if (( _zprintlevel > 0 )) zopt=-v
   command rm -f ${zopt} ${^ztargets}/**/*.zwc(|.old)(N) && \
-      _zimfw_print "Done with clean-compiled. Restart your terminal or run ${_zbold}zimfw compile${_znormal} to re-compile."
+      _zimfw_print "Done with clean-compiled. Run ${_zbold}zimfw compile${_znormal} to re-compile."
 }
 
 _zimfw_clean_dumpfile() {
@@ -1109,7 +1109,7 @@ zimfw() {
     local -r _znormal= _zbold= _zred= _znormalred= _zgreen= _zyellow= _znormalyellow=
   fi
   local -r _zerror="${_zred}x " _zokay="${_zgreen}) ${_znormal}" _zwarn="${_zyellow}! "
-  local -r _zconfig=${ZIM_CONFIG_FILE:-${ZDOTDIR:-${HOME}}/.zimrc} _zversion='1.21.1' _zvendor=''
+  local -r _zconfig=${ZIM_CONFIG_FILE:-${ZDOTDIR:-${HOME}}/.zimrc} _zversion='1.21.2-dev' _zvendor=''
   local -r zusage="Usage: ${_zbold}${0}${_znormal} <action> [option]
 
 Actions:
